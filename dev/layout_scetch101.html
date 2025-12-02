@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Tab data -->
+    <title>layout</title>
+    <meta name="description" content="htmltemplate">
+    <meta name="theme-color" content="#314159">
+    <link rel="icon" type="image/png" href="app/icon512.png">
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ -->
+
+    <style style-global>
+        [display-source] {
+            display: block;
+            padding: 0 1em 1em 0;
+            margin:  0 0   1em 0;
+            max-width: max-content;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+    </style>
+
+</head>
+<body class="layout-body">
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Typography -->
+
+    <style>
+        .layout-body {
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Colors -->
+
+    <style>
+        .layout-body {
+          --colorNobleBlack:    hsl(226, 15%, 12%);
+          --colorNobleWhite:    hsl(226, 27%, 90%);
+          --colorNobleAccent:   hsl(359, 54%, 53%);
+          --colorNobleShadow:   hsl(226, 20%, 80%);
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Dimensions -->
+
+    <style>
+        .layout-body {
+          --screenWidth:   60vh;
+          --screenHeight: 100vh;
+          --screenUnit:   4vh;
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Containers -->
+
+    <style>
+        .layout-body {
+
+          --back-color:       var(--colorNobleBlack);
+          --text-color:       var(--colorNobleWhite);
+          --link-color:       var(--colorNobleAccent);
+            background-color: var(--back-color);
+            color:            var(--text-color);
+
+            box-sizing: border-box;
+            padding: 0;
+            margin:  0;
+
+
+        }
+        .layout-field {
+
+          --back-color:       var(--colorNobleWhite);
+          --text-color:       var(--colorNobleBlack);
+          --link-color:       var(--colorNobleAccent);
+            background-color: var(--back-color);
+            color:            var(--text-color);
+
+            max-width:  var(--screenWidth);
+            min-height: var(--screenHeight);
+            margin:     0 auto;
+
+            display: grid;
+            place-items: center;
+            position: relative;
+
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Chars -->
+
+    <style>
+        .CharSheep {
+            position: absolute;
+            top:   0;
+            left:  0;
+            
+        }
+        .CharSheep .picture-layout,
+        .CharSheep .shadow-layout {
+            position: absolute;
+            top:    var(--top);
+            left:   var(--left);
+            height: var(--height);
+            width:  var(--width);
+            transform:
+                translateX( var(--transform--translateX, 0) )
+                translateY( var(--transform--translateY, 0) )
+                scale( var(--transform--scale, 1) )
+                ;
+            transform-origin: 50% 100%;
+            transition:
+                transform
+                var(--transition-time)
+                var(--transition-func)
+                ;
+        }
+        .CharSheep .picture-fill,
+        .CharSheep .shadow-fill {
+            background-size:     contain;
+            background-repeat: no-repeat;
+            position: absolute;
+            top:    0;
+            left:   0;
+            right:  0;
+            bottom: 0;
+        }
+        .CharSheep .picture-layout {
+            z-index: 1001;
+          --ratio:  var(--picture--ratio, 1);
+          --height: var(--picture--height, 4em);
+          --width:  calc( var(--height) * var(--ratio) );
+          --top:    calc( -1.0 * var(--height) );
+          --left:   calc( -0.5 * var(--width) );
+          --transition-time: 0.24s;
+          --transition-func: ease-in;
+          --transition-func: cubic-bezier(0.175,  0.885, 0.320, 1.275);
+        }
+        .CharSheep .picture-layout img {
+            display: block;
+            object-fit: contain;
+            width: 100%;
+        }
+        .CharSheep .picture-fill {
+            background-image: var(--picture--background-image, none);
+        }
+        .CharSheep .shadow-layout {
+            z-index: 11;
+          --height: var(--screenUnit);
+          --width:  calc(  3.5 * var(--screenUnit) );
+          --top:    calc( -0.5 * var(--height) );
+          --left:   calc( -0.5 * var(--width) );
+          --transition-time: 0.30s;
+          --transition-func: ease-out;
+        }
+        .CharSheep .shadow-fill {
+            background-color: var(--colorNobleShadow);
+            border-radius: 50%;
+        }
+    </style>
+
+    <!-- Chars configuration -->
+
+    <style>
+        .CharSheep.Anna {
+          --picture--background-image: none;
+          --picture--height: calc( 4 * var(--screenUnit) );
+          --picture--ratio:  calc( 1000/804 );
+          --transform--translateX: calc(  4 * var(--screenUnit) );
+          --transform--translateY: calc( 10 * var(--screenUnit) );
+            z-index: 1001;
+        }
+        .layout-field:hover .CharSheep.Anna {
+          --transform--translateX: calc(  7 * var(--screenUnit) );
+          --transform--translateY: calc( 16 * var(--screenUnit) );
+          --transform--scale: 1.5;
+            z-index: 10001;
+        }
+
+        .CharSheep.Bella {
+          --picture--background-image: none;
+          --picture--height: calc( 3 * var(--screenUnit) );
+          --picture--ratio:  calc( 1000/880 );
+          --transform--translateX: calc( 7 * var(--screenUnit) );
+          --transform--translateY: calc( 9 * var(--screenUnit) );
+            z-index: 1001;
+        }
+        .CharSheep.Bella:hover {
+/*
+          --transform--translateX: calc(  7 * var(--screenUnit) );
+          --transform--translateY: calc( 13 * var(--screenUnit) );
+          --transform--scale: 1.69;
+            z-index: 10001;
+*/
+        }
+
+        .CharSheep.Cara {
+          --picture--background-image: none;
+          --picture--height: calc( 5 * var(--screenUnit) );
+          --picture--ratio:  calc( 1000/910 );
+          --transform--translateX: calc( 11 * var(--screenUnit) );
+          --transform--translateY: calc( 12 * var(--screenUnit) );
+            z-index: 1001;
+        }
+        .CharSheep.Cara:hover {
+/*
+          --transform--translateX: calc(  7 * var(--screenUnit) );
+          --transform--translateY: calc( 13 * var(--screenUnit) );
+          --transform--scale: 1.2;
+            z-index: 10001;
+*/
+        }
+
+
+    </style>
+
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Markup -->
+
+    <main class="layout-field">
+
+        <div class="CharSheep Bella">
+            <div class="shadow-layout">
+                <div class="shadow-fill"></div>
+            </div>
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin2.svg" />
+            </div>
+        </div>
+
+        <div class="CharSheep Cara">
+            <div class="shadow-layout">
+                <div class="shadow-fill"></div>
+            </div>
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin3.svg" />
+            </div>
+        </div>
+
+        <div class="CharSheep Anna">
+            <div class="shadow-layout">
+                <div class="shadow-fill"></div>
+            </div>
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin.svg" />
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ BLOB -->
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ -->
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ END -->
+</body>
+</html>

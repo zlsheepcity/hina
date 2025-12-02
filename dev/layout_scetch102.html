@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Tab data -->
+    <title>layout</title>
+    <meta name="description" content="htmltemplate">
+    <meta name="theme-color" content="#314159">
+    <link rel="icon" type="image/png" href="app/icon512.png">
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ -->
+
+    <style style-global>
+        [display-source] {
+            display: block;
+            padding: 0 1em 1em 0;
+            margin:  0 0   1em 0;
+            max-width: max-content;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+    </style>
+
+</head>
+<body class="layout-body">
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Typography -->
+
+    <style>
+        .layout-body {
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Colors -->
+
+    <style>
+        .layout-body {
+          --colorNobleBlack:    hsl(226, 15%, 12%);
+          --colorNobleWhite:    hsl(226, 27%, 90%);
+          --colorNobleAccent:   hsl(359, 54%, 53%);
+          --colorNobleShadow:   hsl(226, 20%, 80%);
+          --colorPaperTone:     hsl( 37, 55%, 85%);
+          --colorPaperDark:     hsl(  0,  0%,  8%);
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Dimensions -->
+
+    <style>
+        .layout-body {
+          --screenWidth:   60vh;
+          --screenHeight: 100vh;
+          --screenUnit:   4vh;
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Containers -->
+
+    <style>
+        .layout-body {
+
+          --back-color:       var(--colorNobleBlack);
+          --text-color:       var(--colorNobleWhite);
+          --link-color:       var(--colorNobleAccent);
+            background-color: var(--back-color);
+            color:            var(--text-color);
+
+            box-sizing: border-box;
+            padding: 0;
+            margin:  0;
+
+
+        }
+        .layout-field {
+
+          --back-color:       var(--colorNobleWhite);
+          --text-color:       var(--colorNobleBlack);
+          --link-color:       var(--colorNobleAccent);
+            background-color: var(--back-color);
+            color:            var(--text-color);
+
+            max-width:  var(--screenWidth);
+            min-height: var(--screenHeight);
+            margin:     0 auto;
+
+            display: grid;
+            place-items: center;
+            position: relative;
+
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Locations -->
+
+    <style>
+        .LocationProfile {
+          --location--sizeY:  5;
+          --location--baseX:  4;
+          --location--baseY:  8;
+          --location--layer: 11;
+          --location--scale:  1.0;
+        }
+        .LocationStageA {
+          --location--sizeY:  4;
+          --location--baseX:  3;
+          --location--baseY: 20;
+          --location--layer:  2;
+          --location--scale:  1.0;
+        }
+        .layout-field:active .LocationStageC {
+          --location--sizeY:  5;
+          --location--baseX:  4;
+          --location--baseY:  8;
+          --location--layer: 11;
+          --location--scale:  1.0;
+        }
+        .LocationStageB {
+          --location--sizeY:  4;
+          --location--baseX:  7;
+          --location--baseY: 19;
+          --location--layer:  1;
+          --location--scale:  0.9;
+        }
+        .LocationStageC {
+          --location--sizeY:  4;
+          --location--baseX: 12;
+          --location--baseY: 21;
+          --location--layer:  3;
+          --location--scale:  1.1;
+        }
+    </style>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Chars -->
+
+    <style>
+        .CharSheep,
+        .CharSheepShadow {
+            position:
+            absolute;
+            top:   0;
+            left:  0;
+        }
+
+        .CharSheep,
+        .CharSheepShadow {
+        /* screen location  */
+          --char--z-index:
+                calc(
+                    var(--location--layer, 0)
+                  * 10
+                  + 2000
+                );
+
+          --char--translateX:
+                calc(
+                    var(--location--baseX)
+                  * var(--screenUnit, 4vh)
+                );
+
+          --char--translateY:
+                calc(
+                    var(--location--baseY)
+                  * var(--screenUnit, 4vh)
+                );
+
+          --char--scale:
+                calc(
+                    var(--location--scale, 1)
+                  * 1.0
+                );
+
+        /* picture area */
+          --picture--height: calc( var(--location--sizeY, 0) * var(--screenUnit) );
+          --picture--width:  calc( var(--picture--height) * var(--picture--ratio) );
+          --picture--top:    calc( -1.0 * var(--picture--height) );
+          --picture--left:   calc( -0.5 * var(--picture--width) );
+
+        /* shadow area */
+          --shadow--height: calc(  0.3 * var(--picture--height) );
+          --shadow--width:  calc(  0.8 * var(--picture--width) );
+          --shadow--top:    calc( -0.5 * var(--shadow--height) );
+          --shadow--left:   calc( -0.5 * var(--shadow--width) );
+          --shadow--z-index:
+                calc(
+                    var(--location--layer, 0)
+                  * 10
+                  + 1000
+                );
+
+        /* animation settings */
+          --transition-time: 240ms;
+          --transition-func: cubic-bezier(0.175, 0.885, 0.320, 1.275);
+        }
+
+        .CharSheep       { z-index: var(--char--z-index); }
+        .CharSheepShadow { z-index: var(--shadow--z-index); }
+
+        .CharSheep .picture-layout {
+            position: absolute;
+            top:    var(--picture--top);
+            left:   var(--picture--left);
+            height: var(--picture--height);
+            width:  var(--picture--width);
+            transform:
+                translateX( var(--char--translateX, 0) )
+                translateY( var(--char--translateY, 0) )
+                scale( var(--char--scale, 1) )
+                ;
+            transform-origin: 50% 100%;
+            transition:
+                transform
+                var(--transition-time)
+                var(--transition-func)
+                ;
+        }
+
+        .CharSheep .picture-layout img {
+            display: block;
+            object-fit: contain;
+            width: 100%;
+        }
+
+        .CharSheepShadow .shadow-layout {
+            position: absolute;
+            top:    var(--shadow--top);
+            left:   var(--shadow--left);
+            height: var(--shadow--height);
+            width:  var(--shadow--width);
+            transform:
+                translateX( var(--char--translateX, 0) )
+                translateY( var(--char--translateY, 0) )
+                scale( var(--char--scale, 1) )
+                ;
+            transform-origin: 50% 50%;
+            transition:
+                transform
+                var(--transition-time)
+                var(--transition-func)
+                ;
+
+          --transition-time: 0.30s;
+          --transition-func: ease-out;
+            background-color: var(--colorNobleShadow);
+            border-radius: 50%;
+        }
+
+    </style>
+
+    <!-- Chars configuration -->
+
+    <style>
+
+        .Anna.CharSheep,
+        .Anna.CharSheepShadow {
+          --picture--ratio: calc( 1000/804 );
+        }
+
+        .Bella.CharSheep,
+        .Bella.CharSheepShadow {
+          --picture--ratio: calc( 1000/880 );
+        }
+
+        .Cara.CharSheep,
+        .Cara.CharSheepShadow {
+          --picture--ratio: calc( 1000/910 );
+        }
+
+    </style>
+
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ Markup -->
+
+    <main class="layout-field">
+
+        <div class="Cara CharSheepShadow LocationStageA">
+            <div class="shadow-layout"></div>
+        </div>
+        <div class="Cara CharSheep LocationStageA">
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin3.svg" />
+            </div>
+        </div>
+
+        <div class="Bella CharSheepShadow LocationStageB">
+            <div class="shadow-layout"></div>
+        </div>
+        <div class="Bella CharSheep LocationStageB">
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin2.svg" />
+            </div>
+        </div>
+
+        <div class="Anna CharSheepShadow LocationStageC">
+            <div class="shadow-layout"></div>
+        </div>
+        <div class="Anna CharSheep LocationStageC">
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin.svg" />
+            </div>
+        </div>
+
+
+        <style>
+            .ProfileBackground {
+                position: absolute;
+                z-index:  2100;
+                top:    calc( 1.0 * var(--screenUnit) );
+                left:   calc( 1.5 * var(--screenUnit) );
+                right:  calc( 1.5 * var(--screenUnit) );
+                bottom: calc( 3.0 * var(--screenUnit) );
+                background-color: var(--colorPaperTone);
+                color: var(--colorPaperDark);
+                border: 1vh solid var(--colorPaperDark);
+                box-shadow: 0vh 0vh 1vh #000;
+                transition: opacity 20ms ease-in;
+                opacity: 0;
+            }
+            .layout-field:active .ProfileBackground {
+                transition: opacity 200ms ease-out;
+                opacity: 1;
+            }
+        </style>
+        <section class="ProfileBackground">
+            
+        </section>
+
+<!--
+        <div class="Anna CharSheepShadow LocationProfile">
+            <div class="shadow-layout"></div>
+        </div>
+        <div class="Anna CharSheep LocationProfile">
+            <div class="picture-layout">
+                <img src="art/coverCharacterBin.svg" />
+            </div>
+        </div>
+-->
+
+    </main>
+
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ BLOB -->
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ -->
+    <!-- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ END -->
+</body>
+</html>
